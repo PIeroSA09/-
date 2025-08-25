@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lo siento de verdad</title>
+<link rel="stylesheet" href="3era.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+  body {
+    margin: 0;
+    background: linear-gradient(135deg, #ff9ecf, #ff73b6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+  }
+
+  .contenedor {
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .contenedor.visible {
+    opacity: 1;
+  }
+  .contenedor img {
+    max-width: 250px;
+    filter: drop-shadow(0 0 10px rgba(0,0,0,0.4));
+  }
+  .mensaje-box {
+    background: white;
+    border: 4px solid rgb(201, 58, 58);
+    border-radius: 20px;
+    padding: 20px 30px;
+    max-width: 90%;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    display: inline-block;
+  }
+  .mensaje-box .mensaje {
+    font-size: clamp(20px, 3vw, 28px);
+    color: black;
+    line-height: 1.5em;
+    font-weight: 400;
+  }
+
+  /* === Botón con animación de corazón === */
+  .boton-siguiente {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: rgb(201, 58, 58);
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 24px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease-in-out;
+    animation: latido 1.5s infinite;
+  }
+
+  .boton-siguiente.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @keyframes latido {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.15); }
+    40% { transform: scale(0.95); }
+    60% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<div class="contenedor" id="contenido">
+  <img src="llorando.png" alt="Gatito tierno">
+  <div class="mensaje-box">
+    <div class="mensaje">
+      Me gusta hacerte sonreír <br>
+      y ser quien te alegra el día<br>
+      porque tu eres la razón de <br>
+      mis sonrisas
+    </div>
+  </div>
+</div>
+
+<!-- Botón que aparece después -->
+<button class="boton-siguiente" id="btnSiguiente" onclick="irSiguiente()">
+  ❤️ Siguiente
+</button>
+
+<script>
+  window.addEventListener("load", () => {
+    // Primero aparece el contenido
+    setTimeout(() => {
+      document.getElementById("contenido").classList.add("visible");
+    }, 500);
+
+    // Luego aparece el botón con retraso extra (ej: 3s después)
+    setTimeout(() => {
+      document.getElementById("btnSiguiente").classList.add("visible");
+    }, 3500);
+  });
+
+  function irSiguiente() {
+    window.location.href = "5ta.html";
+  }
+</script>
+
+</body>
+</html>

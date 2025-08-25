@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Candado</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Contenedor para los pins flotantes -->
+<div class="fondo-pins"></div>
+
+  <main class="wrap">
+    <h1 class="titulo">Ingresa la clave, mi Mary linda</h1>
+
+    <div class="candado">
+      <img src="candado.png" alt="Candado" class="candado-img" />
+      <div class="digitos">
+        <div class="digito">
+          <button class="flecha" onclick="cambiar(0, 1)">▲</button>
+          <span id="d0">0</span>
+          <button class="flecha" onclick="cambiar(0, -1)">▼</button>
+        </div>
+        <div class="digito">
+          <button class="flecha" onclick="cambiar(1, 1)">▲</button>
+          <span id="d1">0</span>
+          <button class="flecha" onclick="cambiar(1, -1)">▼</button>
+        </div>
+        <div class="digito">
+          <button class="flecha" onclick="cambiar(2, 1)">▲</button>
+          <span id="d2">0</span>
+          <button class="flecha" onclick="cambiar(2, -1)">▼</button>
+        </div>
+      </div>
+    </div>
+
+    <p id="status" class="status">Introduce la clave</p>
+  </main>
+
+  <script src="script.js"></script>
+ <script>
+  const fondo = document.querySelector('.fondo-pins');
+  const cantidad = 200; // muchos más pines para llenar el fondo
+
+  for (let i = 0; i < cantidad; i++) {
+    const pin = document.createElement('span');
+
+    // posición horizontal aleatoria (0% - 100%)
+    pin.style.left = `${Math.random() * 100}%`;
+
+    // cada pin empieza un poco más abajo o más arriba (pero fuera de la vista)
+    pin.style.top = `${100 + Math.random() * 20}%`;
+
+    // duración lenta (20-35 segundos)
+    pin.style.animationDuration = `${5 + Math.random() * 15}s`;
+
+    // retardo aleatorio para que no todos empiecen al mismo tiempo
+    pin.style.animationDelay = `${Math.random() * 20}s`;
+
+    fondo.appendChild(pin);
+  }
+</script>
+
+</body>
+</html>

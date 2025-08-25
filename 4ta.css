@@ -1,0 +1,28 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff9ecf, #ff73b6);
+  position: relative;
+  z-index: 1; /* asegura que el contenido esté encima del fondo animado */
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.2) 0 6px, transparent 7px) 0 0/60px 60px,
+    radial-gradient(circle at 70% 80%, rgba(255,255,255,0.2) 0 6px, transparent 7px) 30px 30px/60px 60px;
+  opacity: 0.5;
+  z-index: 0;
+  animation: moverFondo 20s linear infinite;
+}
+
+@keyframes moverFondo {
+  from {
+    background-position: 0 0, 30px 30px;
+  }
+  to {
+    background-position: 60px 60px, 90px 90px;
+  }
+}

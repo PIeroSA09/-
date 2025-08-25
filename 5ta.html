@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Me Gusta</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: url("FONDO.jpg") no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    /* Botón central */
+    #meGustaBtn {
+      padding: 20px 40px;
+      font-size: 24px;
+      color: white;
+      background-color: rgba(255, 0, 100, 0.8);
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      animation: latido 1s infinite;
+      box-shadow: 0 0 20px rgba(255, 0, 100, 0.6);
+      z-index: 2;
+    }
+
+    /* Rectángulo de frases */
+    .frase {
+      position: absolute;
+      padding: 10px 20px;
+      font-size: 18px;
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      background-color: rgba(0, 0, 0, 0.3);
+      border-radius: 15px;
+      animation: latido 1s infinite;
+      white-space: nowrap;
+      opacity: 1;
+      transition: opacity 1s ease-out;
+    }
+
+    /* Mensaje final (debajo del botón) */
+    #finalMessage {
+      margin-top: 20px;
+      font-size: 20px;
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      background-color: rgba(0, 0, 0, 0.3);
+      border-radius: 15px;
+      padding: 10px 20px;
+      animation: latido 1s infinite;
+      display: none; /* oculto al inicio */
+    }
+     /* Texto final grande */
+    #teQuiero {
+      display: none;
+      font-size: 60px;
+      color: #fff;
+      text-shadow: 0 0 20px red, 0 0 40px pink;
+      animation: latido 1.5s infinite;
+    }
+
+    /* Animación tipo latido */
+    @keyframes latido {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.1) translateY(-5px); }
+    }
+  </style>
+</head>
+<body>
+  <button id="meGustaBtn">ME GUSTA ❤️ <br> 
+(tócame)</button>
+  <div id="finalMessage">A pesar de la distancia, haces que sienta que estás aquí conmigo ❤️</div>
+  <div id="teQuiero">Te quiero mucho ❤️❤️❤️</div>
+    <!-- 🎵 Aquí agregamos el audio con el botón -->
+  <audio id="musicaFondo" loop>
+    <source src="music.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio HTML5.
+  </audio>
+
+  <button id="playMusic">🎵 Reproducir música</button>
+  <!-- 🎵 fin -->
+
+  <script>
+    const frases = [
+  "tu sonrisa",
+      "tus ojos color café",
+      "tu cariño",
+      "tu voz",
+      "que juegues conmigo",
+      "ganar contigo",
+      "perder contigo",
+      "que eres competitiva",
+      "tu memoria a corto plazo 😅",
+      "ver como eliminas a los que me matan",
+      "hablar contigo",
+      "que me cuentes tu día",
+      "tu energía",
+      "cómo te esfuerzas día a día en el trabajo",
+      "tu cabello lacio",
+      "tus fotos",
+      "tu gran corazón",
+      "que haces que te quiera conocer más",
+      "cómo me motivas a ser mejor persona día a día",
+      "que seas feliz",
+      "la paz que me das cuando hablo contigo",
+      "aprender algo nuevo contigo",
+      "tu dulzura",
+      "soñar contigo",
+      "todo lo que eres",
+      "FINAL" // marcador para el último
+    ];
+
+    let index = 0;
+    const btn = document.getElementById("meGustaBtn");
+    const finalMessage = document.getElementById("finalMessage");
+    const teQuiero = document.getElementById("teQuiero");
+       // 🎵 script para música
+    const musica = document.getElementById("musicaFondo");
+    const botonMusica = document.getElementById("playMusic");
+    botonMusica.addEventListener("click", () => {
+      musica.play();
+      botonMusica.style.display = "none"; // desaparece el botón
+    });
+    // 🎵 fin
+    btn.addEventListener("click", () => {
+      if (index < frases.length) {
+        // Si llegamos al último (FINAL)
+        if (frases[index] === "FINAL") {
+          // Desvanecer todas las frases
+          const todas = document.querySelectorAll(".frase");
+          todas.forEach(f => f.style.opacity = 0);
+
+          // Mostrar mensaje final debajo del botón
+          setTimeout(() => {
+            todas.forEach(f => f.remove()); // eliminar después de desvanecer
+            finalMessage.style.display = "block";
+          }, 1000);
+              // Después de unos segundos, mostrar el "Te quiero mucho ❤️"
+          setTimeout(() => {
+            btn.style.display = "none";
+            finalMessage.style.display = "none";
+            teQuiero.style.display = "block";
+          }, 5000);
+        } else {
+          // Crear frase normal
+          const frase = document.createElement("div");
+          frase.className = "frase";
+          frase.textContent = frases[index];
+
+          // Posición aleatoria
+          const x = Math.random() * (window.innerWidth - 200);
+          const y = Math.random() * (window.innerHeight - 100);
+          frase.style.left = `${x}px`;
+          frase.style.top = `${y}px`;
+
+          document.body.appendChild(frase);
+        }
+        index++;
+      }
+    });
+  </script>
+</body>
+</html>
